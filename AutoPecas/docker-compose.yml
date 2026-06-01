@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:latest
+    container_name: autoparts_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: mypassword123
+      POSTGRES_DB: autoparts_store
+    ports:
+      - "5432:5432"

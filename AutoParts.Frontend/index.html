@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoParts | Loja Oficial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .product-card { transition: all 0.3s; border: none; border-radius: 12px; height: 100%; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .price-tag { font-size: 1.4rem; font-weight: 700; color: #198754; }
+        .img-placeholder { height: 180px; background: #e9ecef; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #adb5bd; }
+        .cart-badge { position: absolute; top: -5px; right: -10px; padding: 3px 6px; border-radius: 50%; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-cart4"></i> AutoParts Store</a>
+            
+            <div class="d-flex align-items-center">
+                <button class="btn btn-light position-relative me-3" data-bs-toggle="modal" data-bs-target="#modalCarrinho">
+                    <i class="bi bi-cart-fill"></i>
+                    <span id="cartCount" class="badge bg-danger cart-badge">0</span>
+                </button>
+                <a href="admin.html" class="btn btn-outline-light btn-sm">Área Restrita</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="fw-bold mb-4">Confira nosso Estoque</h2>
+        <div class="row g-4" id="vitrinePublica"></div>
+    </div>
+
+    <div class="modal fade" id="modalCarrinho" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Seu Carrinho</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="listaCarrinho" class="list-group list-group-flush"></div>
+                    <div class="mt-3 text-end fw-bold fs-5">
+                        Total: <span id="totalCarrinho" class="text-success">R$ 0,00</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-light" data-bs-dismiss="modal">Continuar Comprando</button>
+                    <button class="btn btn-success px-4" onclick="finalizarCompra()">Finalizar Pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_URL = "http://localhost:5068/api";
+        let carrinho = [];
+
+        async function carregarProdutos() {
+            try {
+                const res = await fetch(`${API_URL}/Peca`);
+                const pecas = await res.json();
+                
+                document.getElementById('vitrinePublica').innerHTML = pecas.map(p => `
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card product-card shadow-sm">
+                            <div class="img-placeholder"><i class="bi bi-image"></i></div>
+                            <div class="card-body d-flex flex-column">
+                                <span class="badge bg-secondary mb-2" style="width: fit-content;">${p.marca}</span>
+                                <h6 class="fw-bold text-truncate">${p.nome}</h6>
+                                <p class="text-muted small text-truncate">${p.descricao}</p>
+                                <div class="mt-auto">
+                                    <div class="price-tag mb-3">R$ ${p.preco.toLocaleString('pt-br', {minimumFractionDigits: 2})}</div>
+                                    <button onclick="adicionarAoCarrinho(${JSON.stringify(p).replace(/"/g, '&quot;')})" 
+                                            class="btn btn-primary w-100 rounded-pill">
+                                        <i class="bi bi-cart-plus"></i> Comprar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) { console.error("Erro ao carregar vitrine."); }
+        }
+
+        function adicionarAoCarrinho(produto) {
+            carrinho.push(produto);
+            atualizarInterfaceCarrinho();
+        }
+
+        function atualizarInterfaceCarrinho() {
+            document.getElementById('cartCount').innerText = carrinho.length;
+            const lista = document.getElementById('listaCarrinho');
+            let total = 0;
+
+            if (carrinho.length === 0) {
+                lista.innerHTML = `<p class="text-center text-muted my-4">Seu carrinho está vazio.</p>`;
+            } else {
+                lista.innerHTML = carrinho.map((p, index) => {
+                    total += p.preco;
+                    return `
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                            <div>
+                                <h6 class="m-0">${p.nome}</h6>
+                                <small class="text-muted">R$ ${p.preco.toLocaleString('pt-br', {minimumFractionDigits: 2})}</small>
+                            </div>
+                            <button class="btn btn-sm text-danger" onclick="removerDoCarrinho(${index})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+            document.getElementById('totalCarrinho').innerText = `R$ ${total.toLocaleString('pt-br', {minimumFractionDigits: 2})}`;
+        }
+
+        function removerDoCarrinho(index) {
+            carrinho.splice(index, 1);
+            atualizarInterfaceCarrinho();
+        }
+
+        async function finalizarCompra() {
+            if(carrinho.length === 0) return alert("Seu carrinho está vazio!");
+
+            // Extrai apenas os IDs dos produtos que estão no carrinho
+            const idsParaComprar = carrinho.map(produto => produto.id);
+
+            try {
+                // Envia a lista de IDs para o nosso novo endpoint
+                const response = await fetch(`${API_URL}/Peca/comprar`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(idsParaComprar)
+                });
+
+                if (response.ok) {
+                    alert("🎉 Pedido realizado com sucesso! O estoque foi atualizado.");
+                    
+                    // Limpa o carrinho
+                    carrinho = [];
+                    atualizarInterfaceCarrinho();
+                    
+                    // Recarrega os produtos para atualizar (se fôssemos mostrar a quantidade)
+                    carregarProdutos(); 
+                    
+                    // Fecha o modal do Bootstrap automaticamente
+                    const modalEl = document.getElementById('modalCarrinho');
+                    const modalInstancia = bootstrap.Modal.getInstance(modalEl);
+                    modalInstancia.hide();
+
+                } else {
+                    // Pega a mensagem de erro que mandamos lá do C# (ex: Estoque esgotado)
+                    const erro = await response.text();
+                    alert("Erro ao finalizar: " + erro);
+                }
+            } catch (e) { 
+                alert("Erro de conexão com o servidor."); 
+            }
+        }
+
+        window.onload = carregarProdutos;
+    </script>
+</body>
+</html>

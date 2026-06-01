@@ -1,0 +1,11 @@
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\bin\Debug\net8.0\AutoParts.Domain.deps.json
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\bin\Debug\net8.0\AutoParts.Domain.dll
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\bin\Debug\net8.0\AutoParts.Domain.pdb
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\obj\Debug\net8.0\AutoParts.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\obj\Debug\net8.0\AutoParts.Domain.AssemblyInfoInputs.cache
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\obj\Debug\net8.0\AutoParts.Domain.AssemblyInfo.cs
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\obj\Debug\net8.0\AutoParts.Domain.csproj.CoreCompileInputs.cache
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\obj\Debug\net8.0\AutoParts.Domain.dll
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\obj\Debug\net8.0\refint\AutoParts.Domain.dll
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\obj\Debug\net8.0\AutoParts.Domain.pdb
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Domain\obj\Debug\net8.0\ref\AutoParts.Domain.dll

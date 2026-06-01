@@ -1,0 +1,17 @@
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\bin\Debug\net8.0\AutoParts.Infrastructure.deps.json
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\bin\Debug\net8.0\AutoParts.Infrastructure.runtimeconfig.json
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\bin\Debug\net8.0\AutoParts.Infrastructure.dll
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\bin\Debug\net8.0\AutoParts.Infrastructure.pdb
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\bin\Debug\net8.0\AutoParts.Domain.dll
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\bin\Debug\net8.0\AutoParts.Domain.pdb
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\AutoParts.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\AutoParts.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\AutoParts.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\AutoParts.Infrastructure.AssemblyInfo.cs
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\AutoParts.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\AutoPart.1A53727C.Up2Date
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\AutoParts.Infrastructure.dll
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\refint\AutoParts.Infrastructure.dll
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\AutoParts.Infrastructure.pdb
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\AutoParts.Infrastructure.genruntimeconfig.cache
+C:\Users\gabri\Documents\Programação\Faculdade\Projeto_Final\AutoParts.Infrastructure\obj\Debug\net8.0\ref\AutoParts.Infrastructure.dll
