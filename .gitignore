@@ -1,0 +1,8 @@
+## .gitignore para .NET e Web
+bin/
+obj/
+.vs/
+.idea/
+*.user
+node_modules/
+.env
