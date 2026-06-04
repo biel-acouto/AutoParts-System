@@ -19,17 +19,16 @@ public class AuthController : ControllerBase
         _authService = authService;
     }
 
-    // Rota para cadastrar o primeiro usuário
+    // Rota para cadastrar o primeiro usuário (Original)
     [HttpPost("register")]
     public async Task<IActionResult> Register(Usuario usuario)
     {
-        // Em um projeto real, aqui você usaria BCrypt para criptografar a senha!
         _context.Usuarios.Add(usuario);
         await _context.SaveChangesAsync();
         return Ok(new { message = "Usuário criado com sucesso!" });
     }
 
-    // Rota para fazer login e pegar o Token
+    // Rota para fazer login e pegar o Token (Original)
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest login)
     {

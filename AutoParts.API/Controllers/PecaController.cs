@@ -46,11 +46,16 @@ public class PecaController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<Peca>> Post(Peca peca)
     {
+        if (!ModelState.IsValid)
+        {
+        return BadRequest(ModelState);
+        }
+
         _context.Pecas.Add(peca);
         await _context.SaveChangesAsync();
         
-        // É aqui que ele precisava do nome "GetPeca"
-        return CreatedAtAction(nameof(GetPeca), new { id = peca.Id }, peca);
+     
+        return CreatedAtAction(nameof(Get), new { id = peca.Id }, peca);
     }
 
     // PUT: api/Peca/5 (Editar uma peça)

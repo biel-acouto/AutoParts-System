@@ -15,7 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 // 1. CONFIGURAÇÃO DOS SERVIÇOS (DI - Injeção de Dependência)
 // ----------------------------------------------------------------
 
-// Habilita os Controllers (Essencial para sua pasta /Controllers funcionar)
+// Habilita os Controllers e previne loops no retorno de JSON (Include)
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
@@ -78,6 +78,7 @@ builder.Services.AddAuthentication(x =>
     };
 });
 
+// 🌐 Configuração do CORS (Permite a conexão com a sua tela HTML)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -103,6 +104,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// 🌐 Liberação do CORS para o navegador
+// DEVE estar antes do UseAuthentication e UseAuthorization
 app.UseCors("AllowAll");
 
 // ESSENCIAL: A ordem aqui importa! Autenticação antes de Autorização.
@@ -113,4 +116,3 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
