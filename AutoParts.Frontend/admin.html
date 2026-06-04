@@ -15,6 +15,7 @@
         .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
         .price-tag { font-size: 1.4rem; font-weight: 700; color: #198754; }
         .img-placeholder { height: 160px; background-color: #e9ecef; display: flex; align-items: center; justify-content: center; color: #adb5bd; font-size: 2.5rem; }
+        .product-img { height: 160px; object-fit: contain; background-color: white; padding: 10px; width: 100%; }
         
         .actions-float { position: absolute; top: 10px; right: 10px; z-index: 10; display: flex; gap: 5px; }
         .btn-action { border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; padding: 0; border: none; }
@@ -54,12 +55,19 @@
         </nav>
 
         <div class="container mt-5">
-            <div class="d-flex justify-content-between align-items-end mb-4">
-                <div>
+            <div class="row align-items-end mb-4">
+                <div class="col-md-4">
                     <h2 class="fw-bold m-0">Gestão de Vitrine</h2>
                     <p class="text-muted m-0">Visualize e gerencie os itens ativos.</p>
                 </div>
-                <div class="text-end">
+                <!-- BARRA DE PESQUISA DO ADMIN -->
+                <div class="col-md-5 mt-3 mt-md-0">
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" id="inputPesquisaAdmin" class="form-control border-start-0" placeholder="Buscar por peça, marca ou veículo...">
+                    </div>
+                </div>
+                <div class="col-md-3 text-md-end mt-2 mt-md-0">
                     <span class="badge bg-primary rounded-pill" id="contadorPecas">0 Itens</span>
                 </div>
             </div>
@@ -113,6 +121,11 @@
                             <input type="number" id="pCategoria" class="form-control">
                         </div>
                     </div>
+                    <!-- CAMPO DE URL DA IMAGEM ADICIONADO -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">URL da Imagem do Produto</label>
+                        <input type="text" id="pImagem" class="form-control" placeholder="https://linkdaimagem.com/foto.jpg">
+                    </div>
                 </div>
                 <div class="modal-footer border-0">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
@@ -126,6 +139,7 @@
     <script>
         const API_URL = "http://localhost:5068/api";
         let pecaModal;
+        let pecasOriginaisAdmin = []; 
 
         window.onload = () => {
             pecaModal = new bootstrap.Modal(document.getElementById('pecaModal'));
@@ -156,39 +170,61 @@
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (response.ok) {
-                    const pecas = await response.json();
-                    document.getElementById('contadorPecas').innerText = `${pecas.length} Itens`;
-                    const container = document.getElementById('vitrineProdutos');
-                    container.innerHTML = pecas.map(p => `
-                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                            <div class="card shadow-sm product-card">
-                                <div class="actions-float">
-                                    <button onclick="editarPeca(${JSON.stringify(p).replace(/"/g, '&quot;')})" class="btn-action bg-warning text-dark shadow-sm">
-                                        <i class="bi bi-pencil-fill"></i>
-                                    </button>
-                                    <button onclick="deletarPeca(${p.id})" class="btn-action bg-danger text-white shadow-sm">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </div>
-                                <div class="img-placeholder"><i class="bi bi-box-seam"></i></div>
-                                <div class="card-body d-flex flex-column">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <span class="badge bg-info text-dark" style="font-size: 0.6rem;">${p.categoria ? p.categoria.nome : 'GERAL'}</span>
-                                        <span class="small ${p.quantidadeEstoque < 5 ? 'text-danger fw-bold' : 'text-success'}">Qtd: ${p.quantidadeEstoque}</span>
-                                    </div>
-                                    <h6 class="fw-bold mb-1 text-truncate">${p.nome}</h6>
-                                    <p class="text-muted small mb-3 text-truncate">${p.descricao}</p>
-                                    <div class="mt-auto">
-                                        <div class="small text-muted"><strong>${p.marca}</strong> | ${p.modeloCarro} (${p.anoCompativel})</div>
-                                        <span class="price-tag">R$ ${p.preco.toLocaleString('pt-br', {minimumFractionDigits: 2})}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `).join('');
+                    pecasOriginaisAdmin = await response.json();
+                    renderizarVitrineAdmin(pecasOriginaisAdmin);
                 }
             } catch (e) { console.error(e); }
         }
+
+        function renderizarVitrineAdmin(pecas) {
+            document.getElementById('contadorPecas').innerText = `${pecas.length} Itens`;
+            const container = document.getElementById('vitrineProdutos');
+            
+            if (pecas.length === 0) {
+                container.innerHTML = `<div class="col-12 text-center text-muted my-5"><p>Nenhum item corresponde à busca.</p></div>`;
+                return;
+            }
+
+            container.innerHTML = pecas.map(p => `
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card shadow-sm product-card">
+                        <div class="actions-float">
+                            <button onclick="editarPeca(${JSON.stringify(p).replace(/"/g, '&quot;')})" class="btn-action bg-warning text-dark shadow-sm">
+                                <i class="bi bi-pencil-fill"></i>
+                            </button>
+                            <button onclick="deletarPeca(${p.id})" class="btn-action bg-danger text-white shadow-sm">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                        <!-- RENDERIZAÇÃO INTELIGENTE DE IMAGEM -->
+                        ${p.imagemUrl ? `<img src="${p.imagemUrl}" class="product-img" alt="${p.nome}">` : `<div class="img-placeholder"><i class="bi bi-box-seam"></i></div>`}
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="badge bg-info text-dark" style="font-size: 0.6rem;">${p.categoria ? p.categoria.nome : 'GERAL'}</span>
+                                <span class="small ${p.quantidadeEstoque < 5 ? 'text-danger fw-bold' : 'text-success'}">Qtd: ${p.quantidadeEstoque}</span>
+                            </div>
+                            <h6 class="fw-bold mb-1 text-truncate">${p.nome}</h6>
+                            <p class="text-muted small mb-3 text-truncate">${p.descricao}</p>
+                            <div class="mt-auto">
+                                <div class="small text-muted"><strong>${p.marca}</strong> | ${p.modeloCarro} (${p.anoCompativel})</div>
+                                <span class="price-tag">R$ ${p.preco.toLocaleString('pt-br', {minimumFractionDigits: 2})}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // INPUT DE PESQUISA DO ADMIN
+        document.getElementById('inputPesquisaAdmin').addEventListener('input', (e) => {
+            const termo = e.target.value.toLowerCase();
+            const filtrados = pecasOriginaisAdmin.filter(p => 
+                p.nome.toLowerCase().includes(termo) || 
+                p.marca.toLowerCase().includes(termo) || 
+                p.modeloCarro.toLowerCase().includes(termo)
+            );
+            renderizarVitrineAdmin(filtrados);
+        });
 
         function abrirModalCadastro() {
             document.getElementById('modalTitulo').innerText = "Cadastrar Nova Peça";
@@ -201,6 +237,7 @@
             document.getElementById('pPreco').value = "";
             document.getElementById('pEstoque').value = "";
             document.getElementById('pCategoria').value = "";
+            document.getElementById('pImagem').value = ""; // Limpa a URL
             pecaModal.show();
         }
 
@@ -215,6 +252,7 @@
             document.getElementById('pPreco').value = p.preco;
             document.getElementById('pEstoque').value = p.quantidadeEstoque;
             document.getElementById('pCategoria').value = p.categoriaId;
+            document.getElementById('pImagem').value = p.imagemUrl || ""; // Carrega a URL
             pecaModal.show();
         }
 
@@ -229,7 +267,8 @@
                 anoCompativel: parseInt(document.getElementById('pAno').value), 
                 preco: parseFloat(document.getElementById('pPreco').value),
                 quantidadeEstoque: parseInt(document.getElementById('pEstoque').value),
-                categoriaId: parseInt(document.getElementById('pCategoria').value)
+                categoriaId: parseInt(document.getElementById('pCategoria').value),
+                imagemUrl: document.getElementById('pImagem').value // Captura a URL
             };
 
             const method = id ? 'PUT' : 'POST';
@@ -244,6 +283,7 @@
                 });
                 if (res.ok) {
                     pecaModal.hide();
+                    document.getElementById('inputPesquisaAdmin').value = ""; 
                     carregarVitrine();
                 } else { alert("Erro ao salvar dados."); }
             } catch (e) { alert("Erro na requisição."); }
@@ -257,7 +297,10 @@
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
-                if (res.ok) carregarVitrine();
+                if (res.ok) {
+                    document.getElementById('inputPesquisaAdmin').value = ""; 
+                    carregarVitrine();
+                }
             } catch (e) { alert("Erro ao deletar."); }
         }
 

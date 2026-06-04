@@ -56,6 +56,10 @@ namespace AutoParts.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("ImagemUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Marca")
                         .IsRequired()
                         .HasColumnType("text");
@@ -66,7 +70,8 @@ namespace AutoParts.Infrastructure.Migrations
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<decimal>("Preco")
                         .HasPrecision(18, 2)
